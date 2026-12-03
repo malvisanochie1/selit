@@ -15,45 +15,56 @@ jobs:
           import json, os, urllib.parse, urllib.request
           UA = {'User-Agent': 'SelitPhotos/1.0 (malvisanochie97@gmail.com)'}
           SLOTS = {
-            'auth': 'african university students',
-            'about': 'nigerian students',
-            'safety': 'outdoor market handshake',
-            'help': 'student smartphone',
-            'schools': 'university campus nigeria',
-            'sell': 'moving boxes room',
+            'auth': 'Nigerian university students',
+            'about': 'Nigerian students',
+            'safety': 'Nigeria market traders',
+            'help': 'Nigerian student phone',
+            'schools': 'Delta State University Abraka',
+            'campus': 'university campus Nigeria building',
+            'sell': 'Nigerian students graduation',
             'mattress': 'bed mattress bedroom',
-            'room': 'small bedroom interior',
-            'hostel-items': 'dormitory bed',
-            'furniture': 'wooden chair',
-            'kitchen-items': 'cooking pots kitchen',
-            'electronics': 'laptop desk',
+            'room': 'bedroom interior apartment',
+            'hostel-items': 'student hostel room',
+            'furniture': 'wooden chair table furniture',
+            'kitchen-items': 'cooking pots stove kitchen',
+            'electronics': 'laptop computer desk',
             'phones': 'smartphone hand',
-            'textbooks': 'stack of textbooks',
-            'books': 'books bookshelf',
+            'textbooks': 'textbooks stack',
+            'books': 'books bookshelf library',
             'fashion': 'sneakers shoes',
-            'room-decor': 'desk lamp',
+            'room-decor': 'bedroom lamp decor',
             'sports': 'bicycle',
             'other': 'acoustic guitar',
           }
           os.makedirs('photos', exist_ok=True)
           credits = {}
           for slot, query in SLOTS.items():
-              params = urllib.parse.urlencode({'q': query, 'license_type': 'commercial', 'page_size': 8, 'mature': 'false'})
+              params = urllib.parse.urlencode({
+                  'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': '6',
+                  'gsrlimit': '30', 'gsrsearch': f'{query} filetype:bitmap', 'prop': 'imageinfo',
+                  'iiprop': 'url|mime|size|extmetadata', 'iiextmetadatafilter': 'LicenseShortName|Artist',
+                  'iiurlwidth': '480'})
               try:
-                  data = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.openverse.org/v1/images/?{params}', headers=UA), timeout=30))
+                  data = json.load(urllib.request.urlopen(urllib.request.Request(f'https://commons.wikimedia.org/w/api.php?{params}', headers=UA), timeout=30))
               except Exception as error:
                   print(slot, 'search failed', error); continue
+              pages = sorted(data.get('query', {}).get('pages', {}).values(), key=lambda page: page['index'])
               n = 0
-              for item in data.get('results', []):
-                  if n == 6: break
+              for page in pages:
+                  if n == 8: break
+                  info = (page.get('imageinfo') or [{}])[0]
+                  if info.get('mime') != 'image/jpeg' or info.get('width', 0) < 1200: continue
+                  if not 0.6 < info['width'] / info['height'] < 1.9: continue
                   try:
-                      body = urllib.request.urlopen(urllib.request.Request(item['thumbnail'], headers=UA), timeout=30).read()
+                      body = urllib.request.urlopen(urllib.request.Request(info['thumburl'], headers=UA), timeout=30).read()
                   except Exception:
                       continue
-                  if len(body) < 8000: continue
                   name = f'{slot}-{n}.jpg'
                   open(f'photos/{name}', 'wb').write(body)
-                  credits[name] = {k: item.get(k) for k in ('url', 'width', 'height', 'title', 'creator', 'license', 'license_version', 'foreign_landing_url', 'source')}
+                  meta = info.get('extmetadata', {})
+                  credits[name] = {'file': page['title'], 'url': info['url'], 'page': info['descriptionurl'],
+                                   'licence': meta.get('LicenseShortName', {}).get('value', ''),
+                                   'author': meta.get('Artist', {}).get('value', '')}
                   n += 1
               print(slot, n)
           json.dump(credits, open('photos/credits.json', 'w'), indent=1)

@@ -1,0 +1,65 @@
+name: Fetch photos
+
+on: workflow_dispatch
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download candidates
+        shell: python
+        run: |
+          import json, os, urllib.parse, urllib.request
+          UA = {'User-Agent': 'SelitPhotos/1.0 (malvisanochie97@gmail.com)'}
+          SLOTS = {
+            'auth': 'african university students',
+            'about': 'nigerian students',
+            'safety': 'outdoor market handshake',
+            'help': 'student smartphone',
+            'schools': 'university campus nigeria',
+            'sell': 'moving boxes room',
+            'mattress': 'bed mattress bedroom',
+            'room': 'small bedroom interior',
+            'hostel-items': 'dormitory bed',
+            'furniture': 'wooden chair',
+            'kitchen-items': 'cooking pots kitchen',
+            'electronics': 'laptop desk',
+            'phones': 'smartphone hand',
+            'textbooks': 'stack of textbooks',
+            'books': 'books bookshelf',
+            'fashion': 'sneakers shoes',
+            'room-decor': 'desk lamp',
+            'sports': 'bicycle',
+            'other': 'acoustic guitar',
+          }
+          os.makedirs('photos', exist_ok=True)
+          credits = {}
+          for slot, query in SLOTS.items():
+              params = urllib.parse.urlencode({'q': query, 'license_type': 'commercial', 'page_size': 8, 'mature': 'false'})
+              try:
+                  data = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.openverse.org/v1/images/?{params}', headers=UA), timeout=30))
+              except Exception as error:
+                  print(slot, 'search failed', error); continue
+              n = 0
+              for item in data.get('results', []):
+                  if n == 6: break
+                  try:
+                      body = urllib.request.urlopen(urllib.request.Request(item['url'], headers=UA), timeout=30).read()
+                  except Exception:
+                      continue
+                  if len(body) < 20000 or len(body) > 12_000_000: continue
+                  name = f'{slot}-{n}.jpg'
+                  open(f'photos/{name}', 'wb').write(body)
+                  credits[name] = {k: item.get(k) for k in ('title', 'creator', 'license', 'license_version', 'foreign_landing_url', 'source')}
+                  n += 1
+              print(slot, n)
+          json.dump(credits, open('photos/credits.json', 'w'), indent=1)
+      - name: Shrink
+        run: |
+          cd photos
+          for f in *.jpg; do ffmpeg -v error -y -i "$f" -vf "scale='min(1600,iw)':-2" -q:v 4 "s-$f" && mv "s-$f" "$f" || rm -f "$f"; done
+          ls | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photos
+          path: photos

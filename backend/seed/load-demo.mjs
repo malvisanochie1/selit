@@ -179,7 +179,7 @@ const listingPhotos = await inBatches(
       fallbackUrls: [FALLBACK_PHOTOS[category]],
     }),
 );
-const apartmentPhotos = await inBatches(APARTMENTS, 4, (apartment, index) =>
+const apartmentPhotos = await inBatches(APARTMENTS, 2, (apartment, index) =>
   store.copy({
     bucket: 'apartment-photos',
     folder: idOf[apartment.agent],

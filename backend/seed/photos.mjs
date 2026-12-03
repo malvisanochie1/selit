@@ -61,18 +61,24 @@ export function createPhotoStore({ url, serviceKey }) {
   const credits = [];
 
   async function upload(bucket, path, file) {
-    const response = await fetch(`${url}/storage/v1/object/${bucket}/${path}`, {
-      method: 'POST',
-      headers: {
-        ...headers,
-        'Content-Type': file.type,
-        'x-upsert': 'true',
-        'cache-control': 'max-age=31536000',
-      },
-      body: file.bytes,
-    });
-    if (!response.ok)
-      throw new Error(`Upload of ${path} failed (${response.status}): ${await response.text()}`);
+    // The free plan limits bursts of uploads, so busy answers are retried with a pause.
+    for (let attempt = 1; ; attempt += 1) {
+      const response = await fetch(`${url}/storage/v1/object/${bucket}/${path}`, {
+        method: 'POST',
+        headers: {
+          ...headers,
+          'Content-Type': file.type,
+          'x-upsert': 'true',
+          'cache-control': 'max-age=31536000',
+        },
+        body: file.bytes,
+      });
+      if (response.ok) return;
+      const busy = response.status === 429 || response.status >= 500;
+      if (!busy || attempt === 6)
+        throw new Error(`Upload of ${path} failed (${response.status}): ${await response.text()}`);
+      await new Promise((resolve) => setTimeout(resolve, attempt * 2000));
+    }
   }
 
   return {

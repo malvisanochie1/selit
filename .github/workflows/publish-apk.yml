@@ -1,0 +1,26 @@
+name: Publish APK
+
+# Puts an existing Expo build on the website download page.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: APK link from the Build Android APK run
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          APK_URL: ${{ inputs.apk_url }}
+        run: |
+          case "$APK_URL" in
+            https://expo.dev/artifacts/*) .github/scripts/publish-apk.sh "$APK_URL" ;;
+            *) echo "Use an expo.dev/artifacts link"; exit 1 ;;
+          esac

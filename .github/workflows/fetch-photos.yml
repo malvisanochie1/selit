@@ -2,6 +2,9 @@ name: Fetch photos
 
 on: workflow_dispatch
 
+permissions:
+  contents: write
+
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -59,7 +62,10 @@ jobs:
           cd photos
           for f in *.jpg; do ffmpeg -v error -y -i "$f" -vf "scale='min(1600,iw)':-2" -q:v 4 "s-$f" && mv "s-$f" "$f" || rm -f "$f"; done
           ls | wc -l
-      - uses: actions/upload-artifact@v4
-        with:
-          name: photos
-          path: photos
+      - name: Share on a temporary branch
+        run: |
+          cd photos
+          git init -q -b photo-candidates
+          git -c user.name="malvis Anochie" -c user.email="malvisanochie97@gmail.com" add -A
+          git -c user.name="malvis Anochie" -c user.email="malvisanochie97@gmail.com" commit -qm "Photo candidates"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" photo-candidates

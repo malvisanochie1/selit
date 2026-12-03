@@ -118,6 +118,9 @@ for (const [category, items] of Object.entries(ITEMS)) {
     const seller = SELLERS[position % SELLERS.length];
     const school = schoolPool[position % schoolPool.length];
     const photos = photosFor(category, index);
+    // Listings need at least 20 characters of description.
+    const details =
+      description.length >= 20 ? description : `${description} Inspect it at the meet-up spot.`;
     const spot = [
       `Main gate, ${school.short}`,
       `Campus security post, ${school.short}`,
@@ -125,7 +128,7 @@ for (const [category, items] of Object.entries(ITEMS)) {
     ][position % 3];
     statements.push(
       `insert into public.listings (seller_id, title, description, price, category, condition, school, meetup_spot, photo_paths)
-       values (${userId(seller.key)}, ${sql(title)}, ${sql(description)}, ${price}, ${sql(category)}, ${sql(condition)},
+       values (${userId(seller.key)}, ${sql(title)}, ${sql(details)}, ${price}, ${sql(category)}, ${sql(condition)},
                ${sql(school.name)}, ${sql(spot)}, array[${(photos.length ? photos : ['']).map(sql).join(', ')}]);`,
     );
     position += 1;

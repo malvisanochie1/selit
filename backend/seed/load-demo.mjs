@@ -176,7 +176,7 @@ const listingPhotos = await inBatches(
       name: `demo-${index}-${slug(item[0])}`,
       query: item[4],
       count: 2,
-      fallbackUrl: FALLBACK_PHOTOS[category],
+      fallbackUrls: [FALLBACK_PHOTOS[category]],
     }),
 );
 const apartmentPhotos = await inBatches(APARTMENTS, 4, (apartment, index) =>
@@ -186,10 +186,13 @@ const apartmentPhotos = await inBatches(APARTMENTS, 4, (apartment, index) =>
     name: `demo-room-${index}`,
     query: apartment.query,
     count: 3,
-    fallbackUrl: FALLBACK_PHOTOS.apartment,
+    minimum: 2,
+    fallbackUrls: FALLBACK_PHOTOS.apartment,
   }),
 );
-const missing = [...listingPhotos, ...apartmentPhotos].filter((paths) => paths.length === 0).length;
+const missing =
+  listingPhotos.filter((paths) => paths.length < 1).length +
+  apartmentPhotos.filter((paths) => paths.length < 2).length;
 if (missing) throw new Error(`${missing} items have no photo. Run the workflow again.`);
 
 // --- Database rows ----------------------------------------------------------

@@ -998,5 +998,9 @@ export const FALLBACK_PHOTOS = {
   'room-decor': unsplash('photo-1507473885765-e6ed057f782c'),
   sports: unsplash('photo-1485965120184-e220f721d03e'),
   other: unsplash('photo-1553062407-98eeb64c6a62'),
-  apartment: unsplash('photo-1505691938895-1758d7feb511'),
+  apartment: [
+    unsplash('photo-1505691938895-1758d7feb511'),
+    unsplash('photo-1484154218962-a197022b5858'),
+    unsplash('photo-1560448204-e02f11c3d0e2'),
+  ],
 };

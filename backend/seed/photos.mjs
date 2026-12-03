@@ -80,34 +80,33 @@ export function createPhotoStore({ url, serviceKey }) {
 
     /**
      * Copies up to `count` photos for a search into `bucket` under `folder`.
-     * Falls back to `fallbackUrl` so every listing always has a photo.
+     * Tops up from `fallbackUrls` until there are at least `minimum` photos.
      */
-    async copy({ bucket, folder, name, query, count, fallbackUrl }) {
+    async copy({ bucket, folder, name, query, count, minimum = 1, fallbackUrls = [] }) {
       const candidates = await search(query, count).catch(() => []);
       const paths = [];
+      const save = async (file, credit) => {
+        const path = `${folder}/${name}-${paths.length + 1}.${file.type === 'image/png' ? 'png' : 'jpg'}`;
+        await upload(bucket, path, file);
+        credits.push({ path, ...credit });
+        paths.push(path);
+      };
       for (const candidate of candidates) {
         const file = await download(candidate.url).catch(() => null);
         if (!file) continue;
-        const path = `${folder}/${name}-${paths.length + 1}.${file.type === 'image/png' ? 'png' : 'jpg'}`;
-        await upload(bucket, path, file);
         used.add(candidate.url);
-        credits.push({ path, ...candidate.credit });
-        paths.push(path);
+        await save(file, candidate.credit);
       }
-      if (paths.length === 0 && fallbackUrl) {
+      for (const fallbackUrl of fallbackUrls) {
+        if (paths.length >= minimum) break;
         const file = await download(fallbackUrl).catch(() => null);
-        if (file) {
-          const path = `${folder}/${name}-1.jpg`;
-          await upload(bucket, path, file);
-          credits.push({
-            path,
+        if (file)
+          await save(file, {
             file: 'Unsplash photo',
             page: fallbackUrl,
             licence: 'Unsplash License',
             author: '',
           });
-          paths.push(path);
-        }
       }
       return paths;
     },

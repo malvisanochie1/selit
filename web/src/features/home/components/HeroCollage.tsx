@@ -1,10 +1,16 @@
 'use client';
 
-import { BadgeCheck, BedDouble, Building2, CheckCheck, MapPin, ShieldCheck } from 'lucide-react';
+import { BadgeCheck, CheckCheck, MapPin, ShieldCheck } from 'lucide-react';
 import * as m from 'motion/react-m';
+import Image from 'next/image';
 
 import { EASE_OUT } from '@/components/motion/motion.constants';
 import { Avatar } from '@/components/ui/Avatar';
+
+const MATTRESS_PHOTO =
+  'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=70';
+const ROOM_PHOTO =
+  'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=70';
 
 const enter = (delay: number) => ({
   initial: { opacity: 0, y: 40, scale: 0.97 },
@@ -21,10 +27,15 @@ export function HeroCollage() {
     >
       <m.div {...enter(0.35)} className="absolute top-6 left-0 w-[58%] sm:w-[64%]">
         <div className="animate-drift overflow-hidden rounded-[1.75rem] bg-surface shadow-float ring-1 ring-line">
-          <div className="relative flex aspect-[4/3] items-center justify-center bg-[radial-gradient(120%_100%_at_20%_10%,var(--color-brand-100),var(--color-canvas)_55%,var(--color-amber-50))]">
-            <span className="flex size-14 items-center justify-center rounded-[1.25rem] bg-brand-50 text-brand-700 shadow-card sm:size-20 sm:rounded-[1.6rem]">
-              <BedDouble className="size-7 sm:size-9" strokeWidth={1.6} />
-            </span>
+          <div className="relative aspect-[4/3] bg-canvas">
+            <Image
+              src={MATTRESS_PHOTO}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 330px, 60vw"
+              className="object-cover"
+            />
             <span className="absolute top-3 left-3 rounded-full bg-ink-900/80 px-2.5 py-1 text-xs font-semibold text-white">
               Good
             </span>
@@ -44,8 +55,16 @@ export function HeroCollage() {
 
       <m.div {...enter(0.55)} className="absolute top-0 right-0 w-[48%] sm:w-[52%]">
         <div className="animate-drift overflow-hidden rounded-[1.75rem] bg-ink-900 text-white shadow-float [animation-delay:-3s]">
-          <div className="flex aspect-[5/3] items-center justify-center bg-[radial-gradient(120%_120%_at_80%_0%,rgb(142_224_91/0.35),transparent_60%)]">
-            <Building2 className="size-9 text-glow sm:size-12" strokeWidth={1.4} />
+          <div className="relative aspect-[5/3]">
+            <Image
+              src={ROOM_PHOTO}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 270px, 50vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink-900" />
           </div>
           <div className="p-3 sm:p-4">
             <p className="text-[0.65rem] font-semibold tracking-wide text-ink-300 uppercase">

@@ -1,0 +1,24 @@
+name: Diagnose
+
+on: workflow_dispatch
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - name: Service health
+        run: |
+          ref=$(printf '%s' "$SUPABASE_PROJECT_REF" | tr -d '[:space:]')
+          token=$(printf '%s' "$SUPABASE_ACCESS_TOKEN" | tr -d '[:space:]')
+          api="https://api.supabase.com/v1/projects/$ref"
+          curl -sS "$api" -H "Authorization: Bearer $token" | jq '{status, region, database: .database.version}'
+          curl -sS "$api/health?services=db,rest,auth,storage" -H "Authorization: Bearer $token" | jq -c '.[] | {name, healthy, status, error}'
+          curl -sS "$api/postgrest" -H "Authorization: Bearer $token" | jq -c '{db_schema, db_extra_search_path, max_rows}'
+          curl -sS -X POST "$api/database/query" -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
+            -d '{"query":"select count(*) as tables from pg_tables where schemaname = '\''public'\''"}'
+          echo
+          curl -sS -X POST "$api/database/query" -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
+            -d '{"query":"select pid, usename, state, left(query, 120) as query, now() - query_start as running from pg_stat_activity where usename in ('\''authenticator'\'') order by query_start limit 10"}'

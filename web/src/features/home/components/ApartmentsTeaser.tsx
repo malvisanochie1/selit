@@ -20,7 +20,7 @@ export function ApartmentsTeaser() {
   return (
     <section className="py-6 sm:py-10">
       <div className="container-page">
-        <div className="relative overflow-hidden rounded-[2.25rem] bg-ink-950 px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+        <div className="relative overflow-hidden rounded-[2.25rem] bg-ink-950 px-5 py-10 text-white sm:px-10 lg:px-14 lg:py-16">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-32 -right-24 size-[30rem] rounded-full bg-brand-500/25 blur-3xl"
@@ -35,15 +35,18 @@ export function ApartmentsTeaser() {
               <p className="mb-3 text-xs font-bold tracking-[0.18em] text-glow uppercase">
                 Apartments
               </p>
-              <h2 className="text-3xl leading-[1.05] font-semibold sm:text-5xl">
+              <h2 className="text-[1.75rem] leading-[1.1] font-semibold sm:text-5xl">
                 Find a room without the agent runaround.
               </h2>
-              <p className="mt-4 max-w-md text-lg text-ink-300">
+              <p className="mt-4 max-w-md text-base text-ink-300 sm:text-lg">
                 Every vacant self-contain and flat near your school, with the rent upfront.
               </p>
               <ul className="mt-8 space-y-3">
                 {POINTS.map((point) => (
-                  <li key={point.text} className="flex items-start gap-3 text-ink-200">
+                  <li
+                    key={point.text}
+                    className="flex items-start gap-3 text-sm text-ink-200 sm:text-base"
+                  >
                     <point.icon className="mt-0.5 size-5 shrink-0 text-glow" />
                     {point.text}
                   </li>

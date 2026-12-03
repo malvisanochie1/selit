@@ -22,7 +22,7 @@ export function ApartmentCard({
   return (
     <article
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded-3xl bg-surface shadow-card ring-1 ring-line/60',
+        'group relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-surface shadow-card ring-1 ring-line/60',
         'transition-[transform,box-shadow] duration-700 ease-out-soft hover:-translate-y-1 hover:shadow-lift',
         className,
       )}
@@ -48,8 +48,8 @@ export function ApartmentCard({
           </div>
         ) : null}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
-        <p className="font-display text-2xl leading-none font-bold tracking-tight text-ink-900">
+      <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
+        <p className="font-display text-xl leading-none font-bold tracking-tight text-ink-900 sm:text-2xl">
           {formatNaira(apartment.rentPerYear)}
           <span className="ml-1 font-sans text-sm font-medium text-ink-500">/ year</span>
         </p>
@@ -68,11 +68,15 @@ export function ApartmentCard({
           </span>
         </p>
         <div className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3 text-xs text-ink-500">
-          <span className="flex items-center gap-1.5 font-medium text-ink-700">
-            {apartment.agent.isVerified ? <BadgeCheck className="size-4 text-brand-600" /> : null}
-            {apartment.agent.agencyName || apartment.agent.fullName}
+          <span className="flex min-w-0 items-center gap-1.5 font-medium text-ink-700">
+            {apartment.agent.isVerified ? (
+              <BadgeCheck className="size-4 shrink-0 text-brand-600" />
+            ) : null}
+            <span className="truncate">
+              {apartment.agent.agencyName || apartment.agent.fullName}
+            </span>
           </span>
-          <span className="flex items-center gap-1">
+          <span className="flex shrink-0 items-center gap-1">
             <Clock className="size-3.5" />
             {renewedDays === 0 ? 'Confirmed today' : `Confirmed ${renewedDays}d ago`}
           </span>

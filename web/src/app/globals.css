@@ -154,6 +154,19 @@
     text-size-adjust: 100%;
   }
 
+  /* Small phones (360 to 420 wide) get slightly smaller type and spacing. */
+  @media (max-width: 26.25rem) {
+    html {
+      font-size: 93.75%;
+    }
+  }
+
+  /* Grid children may shrink below their content, so one long line never
+     pushes a layout wider than the screen. */
+  :where(.grid) > * {
+    min-width: 0;
+  }
+
   body {
     @apply bg-canvas font-sans text-ink-900 antialiased;
     font-feature-settings: 'ss01', 'cv11';

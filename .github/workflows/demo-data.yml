@@ -1,0 +1,27 @@
+name: Demo data
+
+# Adds or removes the demo listings in the live database. Run "remove" before
+# the real launch.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Load or remove the demo listings
+        type: choice
+        options: [load, remove]
+        default: load
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node backend/seed/load-demo.mjs ${{ inputs.action }}

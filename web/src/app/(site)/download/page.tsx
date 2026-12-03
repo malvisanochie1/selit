@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const APK_PATH = '/selit.apk';
 
 const STEPS = [
-  { title: 'Download', text: 'Tap the button above. The file is about 60 MB.' },
+  { title: 'Download', text: 'Tap the button above. The file is about 125 MB, so use Wi-Fi if you can.' },
   {
     title: 'Allow the install',
     text: 'Open the file. If your phone asks, allow installs from your browser ("Install unknown apps").',

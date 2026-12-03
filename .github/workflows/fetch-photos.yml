@@ -22,7 +22,7 @@ jobs:
           for name, url in json.loads(os.environ['PHOTOS']).items():
               url = url.split('?')[0]
               head, file = url.split('/wikipedia/commons/')
-              thumb = f"{head}/wikipedia/commons/thumb/{file}/1600px-{file.rsplit('/', 1)[1]}"
+              thumb = f"{head}/wikipedia/commons/thumb/{file}/1280px-{file.rsplit('/', 1)[1]}"
               for attempt in range(6):
                   try:
                       body = urllib.request.urlopen(urllib.request.Request(thumb, headers=UA), timeout=60).read()

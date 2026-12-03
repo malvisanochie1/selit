@@ -74,6 +74,14 @@ where id = (select id from auth.users where email = 'you@example.com');
 
 Sign out and back in. **Admin** now appears in your account menu.
 
+## 6. Demo data for testers
+
+1. In GitHub, add the secret `DEMO_PASSWORD` (any password, 8+ characters). Optionally add `DEMO_WHATSAPP` (your number, e.g. `08012345678`) so the demo sellers' WhatsApp buttons reach you.
+2. **Actions → Demo data → Run workflow → load**. It adds about 200 items with photos in every category, 10 rooms, reviews, reports and two accounts:
+   - `tester@demo.selit.ng`: a verified student seller with items, sold items and reviews.
+   - `admin@demo.selit.ng`: an admin with items, a verification and reports waiting for review.
+3. Run it again with **remove** before the real launch.
+
 ---
 
 ## What runs by itself

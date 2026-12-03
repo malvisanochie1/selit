@@ -1,0 +1,29 @@
+name: Website address
+
+# Tells Supabase where the website lives, so sign-up and password-reset
+# emails link back to it. Run again after adding a custom domain.
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: Website address
+        default: https://selit-kappa.vercel.app
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update sign-in links
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SITE_URL: ${{ inputs.site_url }}
+        run: |
+          site="${SITE_URL%/}"
+          body=$(jq -n --arg site "$site" '{site_url: $site, uri_allow_list: ($site + "/**,selit://**")}')
+          status=$(curl -s -o response.txt -w '%{http_code}' -X PATCH \
+            "https://api.supabase.com/v1/projects/$(echo "$SUPABASE_PROJECT_REF" | xargs)/config/auth" \
+            -H "Authorization: Bearer $(echo "$SUPABASE_ACCESS_TOKEN" | xargs)" \
+            -H 'Content-Type: application/json' -d "$body")
+          [ "$status" = 200 ] || { echo "Supabase answered $status"; head -c 300 response.txt; exit 1; }
+          echo "Sign-in links now point to $site"

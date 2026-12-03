@@ -24,7 +24,9 @@ jobs:
           if [ -z "$SUPABASE_URL" ]; then echo "Supabase keys are not set yet, skipping."; exit 0; fi
           url=$(printf '%s' "$SUPABASE_URL" | tr -d '[:space:]')
           key=$(printf '%s' "$SUPABASE_ANON_KEY" | tr -d '[:space:]')
-          curl -fsS -X POST "$url/rest/v1/rpc/ping" \
-            -H "apikey: $key" -H "Content-Type: application/json" -d '{}'
+          status=$(curl -sS -o response.txt -w '%{http_code}' -X POST "$url/rest/v1/rpc/ping" \
+            -H "apikey: $key" -H "Content-Type: application/json" -d '{}')
+          echo "Supabase answered $status: $(head -c 300 response.txt)"
+          [ "$status" = "200" ]
       - name: Clear old records and photos
         run: node backend/scripts/maintenance.mjs

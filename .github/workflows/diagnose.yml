@@ -16,7 +16,10 @@ jobs:
           api="https://api.supabase.com/v1/projects/$ref"
           curl -sS "$api" -H "Authorization: Bearer $token" | jq '{status, region, database: .database.version}'
           curl -sS "$api/health?services=db,rest,auth,storage" -H "Authorization: Bearer $token" | jq -c '.[] | {name, healthy, status, error}'
-          curl -sS "$api/postgrest" -H "Authorization: Bearer $token" | jq -c '{db_schema, db_extra_search_path, max_rows}'
+          curl -sS -X PATCH "$api/postgrest" -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
+            -d '{"db_schema":"public","max_rows":100}' | jq -c '{db_schema, max_rows}'
+          sleep 20
+          curl -sS "$api/health?services=rest" -H "Authorization: Bearer $token" | jq -c '.[] | {name, healthy, status}'
           curl -sS -X POST "$api/database/query" -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
             -d '{"query":"select count(*) as tables from pg_tables where schemaname = '\''public'\''"}'
           echo

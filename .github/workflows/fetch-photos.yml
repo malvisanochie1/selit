@@ -47,21 +47,16 @@ jobs:
               for item in data.get('results', []):
                   if n == 6: break
                   try:
-                      body = urllib.request.urlopen(urllib.request.Request(item['url'], headers=UA), timeout=30).read()
+                      body = urllib.request.urlopen(urllib.request.Request(item['thumbnail'], headers=UA), timeout=30).read()
                   except Exception:
                       continue
-                  if len(body) < 20000 or len(body) > 12_000_000: continue
+                  if len(body) < 8000: continue
                   name = f'{slot}-{n}.jpg'
                   open(f'photos/{name}', 'wb').write(body)
-                  credits[name] = {k: item.get(k) for k in ('title', 'creator', 'license', 'license_version', 'foreign_landing_url', 'source')}
+                  credits[name] = {k: item.get(k) for k in ('url', 'width', 'height', 'title', 'creator', 'license', 'license_version', 'foreign_landing_url', 'source')}
                   n += 1
               print(slot, n)
           json.dump(credits, open('photos/credits.json', 'w'), indent=1)
-      - name: Shrink
-        run: |
-          cd photos
-          for f in *.jpg; do ffmpeg -v error -y -i "$f" -vf "scale='min(1600,iw)':-2" -q:v 4 "s-$f" && mv "s-$f" "$f" || rm -f "$f"; done
-          ls | wc -l
       - name: Share on a temporary branch
         run: |
           cd photos

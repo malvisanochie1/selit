@@ -3,8 +3,8 @@
 //
 // Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the environment.
 
-const url = process.env.SUPABASE_URL;
-const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const url = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '');
+const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
 if (!url || !key) {
   console.log('Supabase keys are not set yet, skipping.');

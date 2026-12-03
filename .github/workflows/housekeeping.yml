@@ -22,7 +22,9 @@ jobs:
       - name: Keep the project awake
         run: |
           if [ -z "$SUPABASE_URL" ]; then echo "Supabase keys are not set yet, skipping."; exit 0; fi
-          curl -fsS -X POST "$SUPABASE_URL/rest/v1/rpc/ping" \
-            -H "apikey: $SUPABASE_ANON_KEY" -H "Content-Type: application/json" -d '{}'
+          url=$(printf '%s' "$SUPABASE_URL" | tr -d '[:space:]')
+          key=$(printf '%s' "$SUPABASE_ANON_KEY" | tr -d '[:space:]')
+          curl -fsS -X POST "$url/rest/v1/rpc/ping" \
+            -H "apikey: $key" -H "Content-Type: application/json" -d '{}'
       - name: Clear old records and photos
         run: node backend/scripts/maintenance.mjs

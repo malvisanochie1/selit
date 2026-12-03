@@ -9,69 +9,26 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Download candidates
+      - run: pip install pillow==11.3.0
+      - name: Download and shrink
         shell: python
+        env:
+          PHOTOS: '{"auth": "https://upload.wikimedia.org/wikipedia/commons/3/30/Students_of_the_University_OF_Ilorin._26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "about": "https://upload.wikimedia.org/wikipedia/commons/4/42/Wikipedia_Awareness_Campaign_for_Library_and_information_science_students_in_Nigeria..._15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "safety": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Happy_trader_in_the_market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "schools": "https://upload.wikimedia.org/wikipedia/commons/e/e4/FUT.Minna_Senate_building_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "help": "https://upload.wikimedia.org/wikipedia/commons/5/57/Smartphone_Use.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "sell": "https://upload.wikimedia.org/wikipedia/commons/7/72/Nigerian_students_after_a_successful_Bsc_project_defense.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "mattress": "https://upload.wikimedia.org/wikipedia/commons/a/a6/2022-08-19_12_28_06_King-size_Caitbrook_Gray_Full_Storage_Bed_with_a_Medium_to_Firm_Luxury_Cooling_Beautyrest_Black_mattress_in_the_master_bedroom_of_a_house_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "room": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Bedroom%2C_Interior_of_apartment_in_Brisbane%2C_2025%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "hostel-items": "https://upload.wikimedia.org/wikipedia/commons/6/6a/IITB_Hostel_room_in_hostel_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "furniture": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Santorin_%28GR%29%2C_Fira_--_2017_--_2598.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "kitchen-items": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Home_kitchen_details_June_2023_-_Range_with_pot_and_kettle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "electronics": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Laptop_on_desk_book_stacks_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "phones": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Smartphone-mobile-hand-technology-internet-finger.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "textbooks": "https://upload.wikimedia.org/wikipedia/commons/7/7c/College_Textbooks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "books": "https://upload.wikimedia.org/wikipedia/commons/6/62/Library_stacks_of_books_and_bookshelf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "fashion": "https://upload.wikimedia.org/wikipedia/commons/6/69/2023_Adidas_Yeezy_350_V2_EF2905_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "room-decor": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Laptop_and_lamp_on_table_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "sports": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Raleigh_lady%27s_loop_frame_bicycle_1930s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "other": "https://upload.wikimedia.org/wikipedia/commons/5/5d/00_Walden_Acoustic_Guitar_D310e_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"}'
         run: |
-          import json, os, urllib.parse, urllib.request
+          import io, json, os, urllib.request
+          from PIL import Image
           UA = {'User-Agent': 'SelitPhotos/1.0 (malvisanochie97@gmail.com)'}
-          SLOTS = {
-            'auth': 'Nigerian university students',
-            'about': 'Nigerian students',
-            'safety': 'Nigeria market traders',
-            'help': 'Nigerian student phone',
-            'schools': 'Delta State University Abraka',
-            'campus': 'university campus Nigeria building',
-            'sell': 'Nigerian students graduation',
-            'mattress': 'bed mattress bedroom',
-            'room': 'bedroom interior apartment',
-            'hostel-items': 'student hostel room',
-            'furniture': 'wooden chair table furniture',
-            'kitchen-items': 'cooking pots stove kitchen',
-            'electronics': 'laptop computer desk',
-            'phones': 'smartphone hand',
-            'textbooks': 'textbooks stack',
-            'books': 'books bookshelf library',
-            'fashion': 'sneakers shoes',
-            'room-decor': 'bedroom lamp decor',
-            'sports': 'bicycle',
-            'other': 'acoustic guitar',
-          }
           os.makedirs('photos', exist_ok=True)
-          credits = {}
-          for slot, query in SLOTS.items():
-              params = urllib.parse.urlencode({
-                  'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': '6',
-                  'gsrlimit': '30', 'gsrsearch': f'{query} filetype:bitmap', 'prop': 'imageinfo',
-                  'iiprop': 'url|mime|size|extmetadata', 'iiextmetadatafilter': 'LicenseShortName|Artist',
-                  'iiurlwidth': '480'})
-              try:
-                  data = json.load(urllib.request.urlopen(urllib.request.Request(f'https://commons.wikimedia.org/w/api.php?{params}', headers=UA), timeout=30))
-              except Exception as error:
-                  print(slot, 'search failed', error); continue
-              pages = sorted(data.get('query', {}).get('pages', {}).values(), key=lambda page: page['index'])
-              n = 0
-              for page in pages:
-                  if n == 8: break
-                  info = (page.get('imageinfo') or [{}])[0]
-                  if info.get('mime') != 'image/jpeg' or info.get('width', 0) < 1200: continue
-                  if not 0.6 < info['width'] / info['height'] < 1.9: continue
-                  try:
-                      body = urllib.request.urlopen(urllib.request.Request(info['thumburl'], headers=UA), timeout=30).read()
-                  except Exception:
-                      continue
-                  name = f'{slot}-{n}.jpg'
-                  open(f'photos/{name}', 'wb').write(body)
-                  meta = info.get('extmetadata', {})
-                  credits[name] = {'file': page['title'], 'url': info['url'], 'page': info['descriptionurl'],
-                                   'licence': meta.get('LicenseShortName', {}).get('value', ''),
-                                   'author': meta.get('Artist', {}).get('value', '')}
-                  n += 1
-              print(slot, n)
-          json.dump(credits, open('photos/credits.json', 'w'), indent=1)
+          for name, url in json.loads(os.environ['PHOTOS']).items():
+              body = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+              image = Image.open(io.BytesIO(body)).convert('RGB')
+              image.thumbnail((1600, 1600))
+              image.save(f'photos/{name}.webp', 'WEBP', quality=74, method=6)
+              print(name, image.size, os.path.getsize(f'photos/{name}.webp'))
       - name: Share on a temporary branch
         run: |
           cd photos
-          git init -q -b photo-candidates
+          git init -q -b photo-final
           git -c user.name="malvis Anochie" -c user.email="malvisanochie97@gmail.com" add -A
-          git -c user.name="malvis Anochie" -c user.email="malvisanochie97@gmail.com" commit -qm "Photo candidates"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" photo-candidates
+          git -c user.name="malvis Anochie" -c user.email="malvisanochie97@gmail.com" commit -qm "Photos"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" photo-final

@@ -19,7 +19,8 @@ Allow about 30 minutes.
 4. Open **Authentication → URL Configuration**:
    - **Site URL**: your website address, e.g. `https://selit.ng`
    - **Redirect URLs** → add `https://selit.ng/**` and `selit://**`
-5. Open **Authentication → Sign In / Providers → Email** and make sure **Confirm email** is on.
+5. Open **Project Settings → Data API** and make sure **Exposed schemas** includes `public`. Without it the apps can't reach any table.
+6. Open **Authentication → Sign In / Providers → Email** and make sure **Confirm email** is on.
 
 ## 2. GitHub (the repository)
 

@@ -1,11 +1,13 @@
 import { CATEGORIES } from '@selit/shared';
 import { ArrowUpRight } from 'lucide-react';
-import { CATEGORY_ICONS, CATEGORY_TINTS } from '@/lib/category-style';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { Reveal } from '@/components/motion/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { CATEGORY_PHOTOS } from '@/config/photos';
 import { cn } from '@/lib/cn';
+import { CATEGORY_ICONS, CATEGORY_TINTS } from '@/lib/category-style';
 
 export function CategoryShowcase() {
   return (
@@ -34,17 +36,26 @@ export function CategoryShowcase() {
             >
               <Link
                 href={`/categories/${category.slug}`}
-                className="group flex h-full flex-col gap-6 rounded-3xl border border-line bg-surface p-5 transition-[transform,box-shadow,border-color] duration-700 ease-out-soft hover:-translate-y-1 hover:border-transparent hover:shadow-lift"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-[transform,box-shadow,border-color] duration-700 ease-out-soft hover:-translate-y-1 hover:border-transparent hover:shadow-lift"
               >
-                <span
-                  className={cn(
-                    'flex size-12 items-center justify-center rounded-2xl transition-transform duration-700 ease-out-soft group-hover:scale-110 group-hover:-rotate-6',
-                    CATEGORY_TINTS[category.tone],
-                  )}
-                >
-                  <Icon className="size-6" strokeWidth={1.8} />
+                <span className="relative block aspect-[4/3] overflow-hidden bg-ink-100">
+                  <Image
+                    src={CATEGORY_PHOTOS[category.slug].src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 230px, (min-width: 640px) 30vw, 10rem"
+                    className="object-cover transition-transform duration-[900ms] ease-out-soft group-hover:scale-105"
+                  />
+                  <span
+                    className={cn(
+                      'absolute bottom-3 left-3 flex size-9 items-center justify-center rounded-xl shadow-card',
+                      CATEGORY_TINTS[category.tone],
+                    )}
+                  >
+                    <Icon className="size-[1.1rem]" strokeWidth={1.8} />
+                  </span>
                 </span>
-                <span>
+                <span className="block p-4">
                   <span className="block font-display text-lg font-semibold text-ink-900">
                     {category.name}
                   </span>

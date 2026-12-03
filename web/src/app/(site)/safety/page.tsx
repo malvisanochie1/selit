@@ -14,7 +14,9 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Reveal } from '@/components/motion/Reveal';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { PhotoBanner } from '@/components/ui/PhotoBanner';
 import { env } from '@/config/env';
+import { PHOTOS } from '@/config/photos';
 
 export const metadata: Metadata = {
   title: 'Safety centre',
@@ -39,6 +41,7 @@ export default function SafetyPage() {
         description="Selit connects you with real students and agents. These habits keep every meet-up safe."
         crumbs={[{ href: '/', label: 'Home' }]}
       />
+      <PhotoBanner photo={PHOTOS.safety} priority />
 
       <section aria-labelledby="rules" className="rounded-[2rem] bg-ink-950 p-6 text-white sm:p-10">
         <h2 id="rules" className="text-2xl font-semibold sm:text-3xl">

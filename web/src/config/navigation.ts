@@ -79,9 +79,11 @@ export const FOOTER_NAV = [
     title: 'Selit',
     links: [
       { href: '/about', label: 'About us' },
+      { href: '/download', label: 'Get the app' },
       { href: '/help', label: 'Help & FAQ' },
       { href: '/legal/terms', label: 'Terms' },
       { href: '/legal/privacy', label: 'Privacy' },
+      { href: '/photo-credits', label: 'Photo credits' },
     ],
   },
 ] as const;

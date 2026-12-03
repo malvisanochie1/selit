@@ -46,6 +46,12 @@ const nextConfig: NextConfig = {
       { source: '/dashboard/seller', destination: '/seller', permanent: true },
       { source: '/profile', destination: '/account/profile', permanent: true },
       { source: '/legal', destination: '/legal/terms', permanent: true },
+      // Always the newest Android build, published by the Build Android APK job.
+      {
+        source: '/selit.apk',
+        destination: 'https://github.com/malvisanochie1/selit/releases/download/android/selit.apk',
+        permanent: false,
+      },
     ];
   },
 };

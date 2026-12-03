@@ -4,6 +4,8 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Reveal } from '@/components/motion/Reveal';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { PhotoBanner } from '@/components/ui/PhotoBanner';
+import { PHOTOS } from '@/config/photos';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -33,6 +35,7 @@ export default function AboutPage() {
         title="Built by students who couldn't find a room."
         crumbs={[{ href: '/', label: 'Home' }]}
       />
+      <PhotoBanner photo={PHOTOS.about} priority />
       <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
         <Reveal className="space-y-5 text-lg leading-relaxed text-ink-700">
           <p>

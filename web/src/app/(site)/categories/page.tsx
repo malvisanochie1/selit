@@ -1,10 +1,12 @@
 import { CATEGORIES } from '@selit/shared';
 import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Reveal } from '@/components/motion/Reveal';
+import { CATEGORY_PHOTOS } from '@/config/photos';
 import { CATEGORY_ICONS, CATEGORY_TINTS } from '@/lib/category-style';
 import { cn } from '@/lib/cn';
 
@@ -30,15 +32,24 @@ export default function CategoriesPage() {
             <Reveal key={category.slug} index={index}>
               <Link
                 href={`/categories/${category.slug}`}
-                className="group flex items-center gap-5 rounded-3xl border border-line bg-surface p-6 transition-[transform,box-shadow,border-color] duration-700 ease-out-soft hover:-translate-y-1 hover:border-transparent hover:shadow-lift"
+                className="group flex items-center gap-4 rounded-3xl border border-line bg-surface p-3 pr-5 transition-[transform,box-shadow,border-color] duration-700 ease-out-soft hover:-translate-y-1 hover:border-transparent hover:shadow-lift sm:gap-5"
               >
-                <span
-                  className={cn(
-                    'flex size-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-700 ease-out-soft group-hover:-rotate-6',
-                    CATEGORY_TINTS[category.tone],
-                  )}
-                >
-                  <Icon className="size-7" strokeWidth={1.8} />
+                <span className="relative size-24 shrink-0 overflow-hidden rounded-2xl bg-ink-100 sm:size-28">
+                  <Image
+                    src={CATEGORY_PHOTOS[category.slug].src}
+                    alt=""
+                    fill
+                    sizes="7rem"
+                    className="object-cover transition-transform duration-[900ms] ease-out-soft group-hover:scale-105"
+                  />
+                  <span
+                    className={cn(
+                      'absolute bottom-2 left-2 flex size-8 items-center justify-center rounded-lg shadow-card',
+                      CATEGORY_TINTS[category.tone],
+                    )}
+                  >
+                    <Icon className="size-4" strokeWidth={1.8} />
+                  </span>
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-xl font-semibold text-ink-900">

@@ -6,11 +6,7 @@ import Image from 'next/image';
 
 import { EASE_OUT } from '@/components/motion/motion.constants';
 import { Avatar } from '@/components/ui/Avatar';
-
-const MATTRESS_PHOTO =
-  'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=70';
-const ROOM_PHOTO =
-  'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=70';
+import { PHOTOS } from '@/config/photos';
 
 const enter = (delay: number) => ({
   initial: { opacity: 0, y: 40, scale: 0.97 },
@@ -29,7 +25,7 @@ export function HeroCollage() {
         <div className="animate-drift overflow-hidden rounded-[1.75rem] bg-surface shadow-float ring-1 ring-line">
           <div className="relative aspect-[4/3] bg-canvas">
             <Image
-              src={MATTRESS_PHOTO}
+              src={PHOTOS.mattress.src}
               alt=""
               fill
               priority
@@ -57,7 +53,7 @@ export function HeroCollage() {
         <div className="animate-drift overflow-hidden rounded-[1.75rem] bg-ink-900 text-white shadow-float [animation-delay:-3s]">
           <div className="relative aspect-[5/3]">
             <Image
-              src={ROOM_PHOTO}
+              src={PHOTOS.room.src}
               alt=""
               fill
               priority

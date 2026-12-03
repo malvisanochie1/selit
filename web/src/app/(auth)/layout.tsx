@@ -1,7 +1,9 @@
 import { BadgeCheck, MapPinned, ShieldCheck } from 'lucide-react';
+import Image from 'next/image';
 
 import { Logo } from '@/components/layout/Logo';
 import { SampleModeBanner } from '@/components/layout/SampleModeBanner';
+import { PHOTOS } from '@/config/photos';
 
 const POINTS = [
   { icon: BadgeCheck, text: 'Real students, verified sellers' },
@@ -21,17 +23,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
         </main>
         <aside className="relative hidden overflow-hidden bg-ink-950 p-12 text-white lg:flex lg:flex-col lg:justify-end">
+          <Image src={PHOTOS.auth.src} alt="" fill priority sizes="52vw" className="object-cover" />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-40 -right-32 size-[34rem] rounded-full bg-brand-500/30 blur-3xl"
+            className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/75 to-ink-950/10"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-10 -left-20 size-[22rem] rounded-full bg-amber-500/15 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [mask-image:linear-gradient(to_bottom,black,transparent)] bg-[size:24px_24px]"
+            className="pointer-events-none absolute -bottom-20 -left-20 size-[26rem] rounded-full bg-brand-500/25 blur-3xl"
           />
           <div className="relative max-w-lg">
             <p className="font-display text-5xl leading-[1.02] font-semibold tracking-tight">

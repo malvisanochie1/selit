@@ -2,6 +2,8 @@ import { SCHOOLS } from '@selit/shared';
 import type { Metadata } from 'next';
 
 import { PageHeader } from '@/components/layout/PageHeader';
+import { PhotoBanner } from '@/components/ui/PhotoBanner';
+import { PHOTOS } from '@/config/photos';
 import { SchoolDirectory } from '@/features/schools/components/SchoolDirectory';
 
 export const metadata: Metadata = {
@@ -19,6 +21,7 @@ export default function SchoolsPage() {
         description={`${SCHOOLS.length} universities, polytechnics and colleges of education across all 36 states and the FCT. Delta State is live now.`}
         crumbs={[{ href: '/', label: 'Home' }]}
       />
+      <PhotoBanner photo={PHOTOS.schools} priority />
       <SchoolDirectory />
     </div>
   );

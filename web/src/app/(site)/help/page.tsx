@@ -5,7 +5,9 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Accordion } from '@/components/ui/Accordion';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { PhotoBanner } from '@/components/ui/PhotoBanner';
 import { env } from '@/config/env';
+import { PHOTOS } from '@/config/photos';
 
 export const metadata: Metadata = {
   title: 'Help & FAQ',
@@ -23,6 +25,7 @@ export default function HelpPage() {
         description="Quick answers to the questions students ask most."
         crumbs={[{ href: '/', label: 'Home' }]}
       />
+      <PhotoBanner photo={PHOTOS.help} className="sm:aspect-[3/1]" priority />
       <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
         <Accordion items={FAQ} />
         <aside className="space-y-4">
